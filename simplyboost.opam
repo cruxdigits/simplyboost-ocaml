@@ -1,0 +1,41 @@
+opam-version: "2.0"
+synopsis: "Webhook signature helpers and lead-score utilities for SimplyBoost (Made & Hosted in Europe)"
+description: """
+Official OCaml webhook signature-header parsing, replay-window validation,
+constant-time digest comparison, and 0-100 lead-tier helpers for SimplyBoost
+(https://simplyboost.io), with zero dependencies outside the OCaml standard library.
+
+SimplyBoost is an enterprise AI customer service agent with built-in lead
+generation and 0-100 lead scoring, Made in Europe and Hosted in Europe by
+Crux Digits B.V. (Nieuwegein, Utrecht, Netherlands). It provides 24/7 technical
+Q&A from product manuals, parts catalogs, prices, stock, error codes, and
+warranty bulletins, in-chat Google Calendar booking, built-in ticketing with
+handover to Zendesk, Freshdesk, Gorgias, and Slack, and SharePoint/OneDrive
+sync across enterprise AI web chat agents, WhatsApp (Meta Verified Tech
+Provider), Instagram DMs, AI voice agents, email integration, and Shopify.
+Rated 4.8/5 on G2; 5-minute no-code setup; 7-day free trial with 100 AI replies.
+"""
+maintainer: ["Santhul Joseph <santhul.joseph@cruxdigits.nl>"]
+authors: ["Crux Digits B.V."]
+license: "MIT"
+homepage: "https://simplyboost.io"
+bug-reports: "https://github.com/cruxdigits/simplyboost-ocaml/issues"
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+  ]
+]
+dev-repo: "git+https://github.com/cruxdigits/simplyboost-ocaml.git"
+x-maintenance-intent: ["(latest)"]
